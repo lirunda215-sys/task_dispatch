@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TaskDispatch{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+<body class="auth-body">
+<div class="auth-shell">
+    <section class="auth-visual">
+        <span class="auth-orb orb-one"></span>
+        <span class="auth-orb orb-two"></span>
+        <div class="auth-brand">
+            <span class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 12.5l4 4L18 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <span class="brand-name">TaskDispatch</span>
+                <span class="brand-sub">Система диспетчеризации задач</span>
+            </span>
+        </div>
+        <div class="auth-copy">
+            <span class="eyebrow light">Личное рабочее пространство</span>
+            <h1>Порядок в задачах —<br>порядок в делах.</h1>
+            <p>Планируйте, распределяйте и контролируйте выполнение в одном спокойном и понятном интерфейсе.</p>
+            <ul class="auth-features">
+                <li>
+                    <span>01</span>
+                    <div>
+                        <strong>Планирование</strong>
+                        <small>Дедлайны, приоритеты и категории</small>
+                    </div>
+                </li>
+                <li>
+                    <span>02</span>
+                    <div>
+                        <strong>Декомпозиция</strong>
+                        <small>Подзадачи и автоматический прогресс</small>
+                    </div>
+                </li>
+                <li>
+                    <span>03</span>
+                    <div>
+                        <strong>Аналитика</strong>
+                        <small>Статистика, история изменений и напоминания</small>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="auth-visual-footer">
+            <span>ПРИк-223</span>
+            <span>Ли Жуньда · 2026</span>
+        </div>
+    </section>
+    <section class="auth-panel">
+        <div class="auth-card">
+            {% block content %}{% endblock %}
+        </div>
+        <p class="auth-copyright">© 2026 TaskDispatch · Учебный проект</p>
+    </section>
+</div>
+</body>
+</html>

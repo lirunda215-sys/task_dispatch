@@ -1,0 +1,197 @@
+{% extends "tasks/base.html" %}
+{% block title %}{{ task.title }} — TaskDispatch{% endblock %}
+{% block topbar_crumb %}Рабочее пространство / Мои задачи / Задача #{{ task.pk }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'task_list' %}">← Все задачи</a>
+
+<div class="detail-head">
+    <div class="detail-title-block">
+        <div class="detail-badges">
+            <span class="status-pill status-{{ task.status }}">{{ task.get_status_display }}</span>
+            <span class="priority-badge priority-{{ task.priority }}">{{ task.get_priority_display }} приоритет</span>
+        </div>
+        <h1>{{ task.title }}</h1>
+        <p class="page-sub">
+            Создана {{ task.created_at|date:"d.m.Y, H:i" }}
+            {% if task.category %} · {{ task.category.name }}{% endif %}
+        </p>
+    </div>
+    <div class="detail-actions">
+        <a class="btn btn-ghost" href="{% url 'task_edit' task.pk %}">Редактировать</a>
+        <form method="post" action="{% url 'task_delete' task.pk %}" onsubmit="return confirm('Удалить задачу и все её подзадачи?');">
+            {% csrf_token %}
+            <button class="btn btn-danger-ghost" type="submit">Удалить</button>
+        </form>
+    </div>
+</div>
+
+<div class="detail-grid">
+    <div class="detail-main">
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Описание</h2>
+            </div>
+            <div class="task-description">
+                {% if task.description %}
+                    {{ task.description|linebreaksbr }}
+                {% else %}
+                    <span class="muted">Описание пока не заполнено.</span>
+                {% endif %}
+            </div>
+            <div class="detail-meta-grid">
+                <div class="detail-meta">
+                    <span>Дедлайн</span>
+                    <strong>
+                        {% if task.deadline %}
+                            {{ task.deadline|date:"d.m.Y, H:i" }}
+                            {% if task.is_overdue %}<em class="overdue-tag">просрочено</em>{% endif %}
+                        {% else %}
+                            Не указан
+                        {% endif %}
+                    </strong>
+                </div>
+                <div class="detail-meta">
+                    <span>Категория</span>
+                    <strong>{% if task.category %}{{ task.category.name }}{% else %}Без категории{% endif %}</strong>
+                </div>
+                <div class="detail-meta">
+                    <span>Завершена</span>
+                    <strong>{% if task.completed_at %}{{ task.completed_at|date:"d.m.Y, H:i" }}{% else %}—{% endif %}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Подзадачи <span class="count-badge">{{ subtask_done }}/{{ subtask_total }}</span></h2>
+                <span class="muted small">Отмечайте шаги по мере выполнения</span>
+            </div>
+            {% if subtasks %}
+            <ul class="subtask-list">
+                {% for subtask in subtasks %}
+                <li class="subtask-row {% if subtask.status == 'done' %}is-done{% endif %}">
+                    <form method="post" action="{% url 'subtask_toggle' subtask.pk %}" class="subtask-toggle">
+                        {% csrf_token %}
+                        <button type="submit" class="check-button" aria-label="{% if subtask.status == 'done' %}Вернуть подзадачу в работу{% else %}Отметить подзадачу выполненной{% endif %}">
+                            <span></span>
+                        </button>
+                    </form>
+                    <div class="subtask-body">
+                        <span class="subtask-title">{{ subtask.title }}</span>
+                        {% if subtask.due_date %}<span class="subtask-due">до {{ subtask.due_date|date:"d.m.Y, H:i" }}</span>{% endif %}
+                    </div>
+                    <form method="post" action="{% url 'subtask_delete' subtask.pk %}" class="subtask-delete" onsubmit="return confirm('Удалить подзадачу?');">
+                        {% csrf_token %}
+                        <button type="submit" aria-label="Удалить подзадачу">×</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">Подзадач пока нет. Добавьте первый шаг — прогресс посчитается автоматически.</p>
+            {% endif %}
+            <form method="post" action="{% url 'subtask_add' task.pk %}" class="subtask-add">
+                {% csrf_token %}
+                <div class="subtask-add-title">{{ subtask_form.title }}</div>
+                <div class="subtask-add-date">{{ subtask_form.due_date }}</div>
+                <button class="btn btn-secondary" type="submit">+ Добавить</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>История изменений</h2>
+                <span class="muted small">{{ history_items|length }} событий</span>
+            </div>
+            {% if history_items %}
+            <ul class="history-list">
+                {% for item in history_items %}
+                <li class="history-item">
+                    <span class="history-dot history-{{ item.change_type }}"></span>
+                    <div class="history-content">
+                        <div class="history-top">
+                            <strong>{{ item.change_label }}</strong>
+                            <time>{{ item.changed_at|date:"d.m.Y, H:i" }}</time>
+                        </div>
+                        {% if item.change_type == 'created' %}
+                        <p>Задача создана: «{{ item.new_value }}»</p>
+                        {% else %}
+                        <p>
+                            <span class="history-field">{{ item.field_label }}</span>
+                            {% if item.old_value != '—' %}
+                            <span class="history-old">{{ item.old_value }}</span>
+                            <span class="history-arrow">→</span>
+                            {% endif %}
+                            <span class="history-new">{{ item.new_value }}</span>
+                        </p>
+                        {% endif %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">История пока пуста.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <aside class="detail-side">
+        <section class="panel progress-card">
+            <div class="panel-head">
+                <h2>Прогресс</h2>
+            </div>
+            <div class="progress-ring" style="--value: {{ progress }};">
+                <div class="progress-ring-inner">
+                    <strong>{{ progress }}%</strong>
+                    <span>выполнено</span>
+                </div>
+            </div>
+            <div class="progress-summary">
+                <span>{{ subtask_done }} из {{ subtask_total }} подзадач</span>
+                <span>{{ task.get_status_display }}</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Управление статусом</h2>
+            </div>
+            {% if status_options %}
+            <form method="post" action="{% url 'task_status_change' task.pk %}" class="status-form">
+                {% csrf_token %}
+                <label for="status-select">Новый статус</label>
+                <select id="status-select" name="status" class="field-input field-select" required>
+                    <option value="" disabled selected>Выберите новый статус</option>
+                    {% for option in status_options %}
+                    <option value="{{ option.value }}">{{ option.label }}</option>
+                    {% endfor %}
+                </select>
+                <button class="btn btn-primary btn-block" type="submit">Применить</button>
+            </form>
+            <p class="form-hint">Доступны только корректные переходы. Завершить задачу можно, когда все подзадачи выполнены.</p>
+            {% else %}
+            <p class="muted">Для текущего статуса нет доступных переходов.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel info-card">
+            <div class="info-row">
+                <span>Приоритет</span>
+                <strong>{{ task.get_priority_display }}</strong>
+            </div>
+            <div class="info-row">
+                <span>Категория</span>
+                <strong>{% if task.category %}{{ task.category.name }}{% else %}Без категории{% endif %}</strong>
+            </div>
+            <div class="info-row">
+                <span>Создана</span>
+                <strong>{{ task.created_at|date:"d.m.Y, H:i" }}</strong>
+            </div>
+            <div class="info-row">
+                <span>Дедлайн</span>
+                <strong>{% if task.deadline %}{{ task.deadline|date:"d.m.Y, H:i" }}{% else %}—{% endif %}</strong>
+            </div>
+        </section>
+    </aside>
+</div>
+{% endblock %}

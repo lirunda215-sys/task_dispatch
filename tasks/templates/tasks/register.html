@@ -1,0 +1,39 @@
+{% extends "tasks/base_auth.html" %}
+{% block title %}Регистрация — TaskDispatch{% endblock %}
+{% block content %}
+<div class="auth-heading">
+    <span class="eyebrow">Новый профиль</span>
+    <h2>Создайте аккаунт</h2>
+    <p>Несколько секунд — и у вас появится личное пространство для задач.</p>
+</div>
+{% if form.non_field_errors %}
+<div class="form-alert">
+    {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+</div>
+{% endif %}
+<form method="post" class="auth-form" novalidate>
+    {% csrf_token %}
+    <div class="form-field">
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field">
+        <label for="{{ form.nickname.id_for_label }}">{{ form.nickname.label }}</label>
+        {{ form.nickname }}
+        {% for error in form.nickname.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field">
+        <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+        {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field">
+        <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+        {{ form.password2 }}
+        {% for error in form.password2.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Создать аккаунт <span aria-hidden="true">→</span></button>
+</form>
+<p class="auth-switch">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+{% endblock %}

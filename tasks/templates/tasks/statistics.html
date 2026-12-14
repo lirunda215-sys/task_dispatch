@@ -1,0 +1,182 @@
+{% extends "tasks/base.html" %}
+{% block title %}Статистика — TaskDispatch{% endblock %}
+{% block topbar_crumb %}Рабочее пространство / Статистика{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Аналитика</span>
+        <h1>Статистика</h1>
+        <p class="page-sub">Следите за динамикой, распределением и результатами работы.</p>
+    </div>
+</div>
+
+{% if error %}
+<div class="alert alert-error" role="alert">{{ error }}</div>
+{% endif %}
+
+<form class="filter-bar stats-filter" method="get" action="{% url 'statistics' %}">
+    <div class="filter-select">
+        <label for="date-from">С даты</label>
+        <input id="date-from" class="field-input" type="date" name="date_from" value="{{ date_from_value }}">
+    </div>
+    <div class="filter-select">
+        <label for="date-to">По дату</label>
+        <input id="date-to" class="field-input" type="date" name="date_to" value="{{ date_to_value }}">
+    </div>
+    <div class="filter-select">
+        <label for="group-by">Группировка</label>
+        <select id="group-by" name="group_by" class="field-input field-select">
+            <option value="day" {% if group_by == 'day' %}selected{% endif %}>По дням</option>
+            <option value="week" {% if group_by == 'week' %}selected{% endif %}>По неделям</option>
+            <option value="month" {% if group_by == 'month' %}selected{% endif %}>По месяцам</option>
+        </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Показать</button>
+    <a class="filter-reset" href="{% url 'statistics' %}">Сбросить</a>
+</form>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <span>Всего задач</span>
+        <strong>{{ stats.total }}</strong>
+        <div class="kpi-foot">за выбранный период</div>
+    </div>
+    <div class="kpi-card">
+        <span>В работе</span>
+        <strong>{{ stats.active }}</strong>
+        <div class="kpi-foot">новые и в процессе</div>
+    </div>
+    <div class="kpi-card">
+        <span>Выполнено</span>
+        <strong>{{ stats.done }}</strong>
+        <div class="kpi-foot">задач завершено</div>
+    </div>
+    <div class="kpi-card kpi-danger">
+        <span>Просрочено</span>
+        <strong>{{ stats.overdue }}</strong>
+        <div class="kpi-foot">требуют внимания</div>
+    </div>
+    <div class="kpi-card kpi-accent">
+        <span>Результативность</span>
+        <strong>{{ stats.completion_rate }}%</strong>
+        <div class="kpi-foot">{{ stats.done }} из {{ stats.total }} задач</div>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <section class="panel chart-panel">
+        <div class="panel-head">
+            <h2>Динамика создания задач</h2>
+            <div class="legend">
+                <span><i class="legend-dot legend-total"></i>Всего</span>
+                <span><i class="legend-dot legend-done"></i>Выполнено</span>
+            </div>
+        </div>
+        {% if dynamics_rows %}
+        <div class="chart-plot">
+            {% for row in dynamics_rows %}
+            <div class="chart-col">
+                <span class="chart-total-label">{{ row.total }}</span>
+                <div class="chart-bars">
+                    <div class="chart-bar bar-total" style="height: {{ row.total_height }}%;" title="Создано: {{ row.total }}"></div>
+                    <div class="chart-bar bar-done" style="height: {{ row.done_height }}%;" title="Выполнено: {{ row.done }}"></div>
+                </div>
+                <span class="chart-label">{{ row.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="chart-empty">Недостаточно данных для построения динамики.</div>
+        {% endif %}
+    </section>
+
+    <section class="panel completion-panel">
+        <div class="panel-head">
+            <h2>Выполнение</h2>
+            <span class="muted small">доля завершённых задач</span>
+        </div>
+        <div class="progress-ring" style="--value: {{ stats.completion_rate }};">
+            <div class="progress-ring-inner">
+                <strong>{{ stats.completion_rate }}%</strong>
+                <span>выполнено</span>
+            </div>
+        </div>
+        <div class="completion-stats">
+            <div class="completion-stat">
+                <strong>{{ stats.done }}</strong>
+                <span>выполнено</span>
+            </div>
+            <div class="completion-stat">
+                <strong>{{ stats.active }}</strong>
+                <span>в работе</span>
+            </div>
+            <div class="completion-stat">
+                <strong>{{ stats.cancelled }}</strong>
+                <span>отменено</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>По статусам</h2>
+        </div>
+        <div class="bar-list">
+            {% for row in status_rows %}
+            <div class="bar-row">
+                <div class="bar-row-head">
+                    <span>{{ row.label }}</span>
+                    <span>{{ row.count }} · {{ row.pct }}%</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: {{ row.pct }}%; background: {{ row.color }};"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>По приоритетам</h2>
+        </div>
+        <div class="bar-list">
+            {% for row in priority_rows %}
+            <div class="bar-row">
+                <div class="bar-row-head">
+                    <span>{{ row.label }}</span>
+                    <span>{{ row.count }} · {{ row.pct }}%</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: {{ row.pct }}%; background: {{ row.color }};"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel stats-span-2">
+        <div class="panel-head">
+            <h2>По категориям</h2>
+            <span class="muted small">{{ category_rows|length }} направлений</span>
+        </div>
+        {% if category_rows %}
+        <div class="category-grid">
+            {% for row in category_rows %}
+            <div class="bar-row">
+                <div class="bar-row-head">
+                    <span>{{ row.category }}</span>
+                    <span>{{ row.count }} · {{ row.pct }}%</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-fill-indigo" style="width: {{ row.pct }}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted">Категорий пока нет.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

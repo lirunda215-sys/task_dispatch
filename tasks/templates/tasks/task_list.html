@@ -1,0 +1,194 @@
+{% extends "tasks/base.html" %}
+{% block title %}Мои задачи — TaskDispatch{% endblock %}
+{% block topbar_crumb %}Рабочее пространство / Мои задачи{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Обзор</span>
+        <h1>Мои задачи</h1>
+        <p class="page-sub">Планируйте, распределяйте и контролируйте выполнение в одном месте.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'task_create' %}">
+        <span class="btn-plus" aria-hidden="true">+</span>
+        Новая задача
+    </a>
+</div>
+
+{% if error %}
+<div class="alert alert-error" role="alert">{{ error }}</div>
+{% endif %}
+
+<div class="stats-row">
+    <div class="mini-stat">
+        <div class="mini-stat-top">
+            <span class="mini-stat-label">Всего задач</span>
+            <span class="mini-icon icon-indigo">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ summary.total }}</strong>
+        <span class="mini-stat-foot">задач в рабочем пространстве</span>
+    </div>
+    <div class="mini-stat">
+        <div class="mini-stat-top">
+            <span class="mini-stat-label">В работе</span>
+            <span class="mini-icon icon-amber">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ summary.active }}</strong>
+        <span class="mini-stat-foot">новых и в процессе</span>
+    </div>
+    <div class="mini-stat">
+        <div class="mini-stat-top">
+            <span class="mini-stat-label">Выполнено</span>
+            <span class="mini-icon icon-green">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ summary.done }}</strong>
+        <span class="mini-stat-foot">{{ summary.completion_rate }}% от всех задач</span>
+    </div>
+    <div class="mini-stat mini-stat-danger">
+        <div class="mini-stat-top">
+            <span class="mini-stat-label">Просрочено</span>
+            <span class="mini-icon icon-red">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 8v5M12 16.5v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M10.3 4.8L3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.8a2 2 0 0 0-3.4 0z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ summary.overdue }}</strong>
+        <span class="mini-stat-foot">требуют внимания</span>
+    </div>
+</div>
+
+<form class="filter-bar auto-submit" method="get" action="{% url 'task_list' %}">
+    <div class="filter-search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input type="search" name="search" value="{{ filters.search|default:'' }}" placeholder="Поиск по названию или описанию" aria-label="Поиск задач">
+    </div>
+    <select name="status" aria-label="Фильтр по статусу">
+        <option value="">Все статусы</option>
+        <option value="new" {% if filters.status == 'new' %}selected{% endif %}>Новая</option>
+        <option value="in_progress" {% if filters.status == 'in_progress' %}selected{% endif %}>В работе</option>
+        <option value="done" {% if filters.status == 'done' %}selected{% endif %}>Выполнена</option>
+        <option value="cancelled" {% if filters.status == 'cancelled' %}selected{% endif %}>Отменена</option>
+    </select>
+    <select name="priority" aria-label="Фильтр по приоритету">
+        <option value="">Все приоритеты</option>
+        <option value="high" {% if filters.priority == 'high' %}selected{% endif %}>Высокий</option>
+        <option value="medium" {% if filters.priority == 'medium' %}selected{% endif %}>Средний</option>
+        <option value="low" {% if filters.priority == 'low' %}selected{% endif %}>Низкий</option>
+    </select>
+    <select name="category" aria-label="Фильтр по категории">
+        <option value="">Все категории</option>
+        {% for category in categories %}
+        <option value="{{ category.pk }}" {% if filters.category == category.pk %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <select name="ordering" aria-label="Сортировка">
+        {% for value, label in ordering_options %}
+        <option value="{{ value }}" {% if current_ordering == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-filter" type="submit">Применить</button>
+    <a class="filter-reset" href="{% url 'task_list' %}">Сбросить</a>
+</form>
+
+<div class="list-head">
+    <div>Найдено задач: <strong>{{ paginator.count }}</strong></div>
+    <div>Страница {{ page.number }} из {{ paginator.num_pages }}</div>
+</div>
+
+{% if tasks %}
+<div class="task-list">
+    {% for task in tasks %}
+    {% with progress=task.progress %}
+    <article class="task-card priority-{{ task.priority }}">
+        <span class="task-priority" title="Приоритет: {{ task.get_priority_display }}"></span>
+        <div class="task-main">
+            <div class="task-title-row">
+                <a class="task-title" href="{% url 'task_detail' task.pk %}">{{ task.title }}</a>
+                <span class="status-pill status-{{ task.status }}">{{ task.get_status_display }}</span>
+            </div>
+            <div class="task-meta">
+                {% if task.category %}
+                <span class="meta-chip">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                    {{ task.category.name }}
+                </span>
+                {% else %}
+                <span class="meta-chip">Без категории</span>
+                {% endif %}
+                <span class="meta-chip">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    {% if task.deadline %}{{ task.deadline|date:"d.m.Y, H:i" }}{% else %}Без дедлайна{% endif %}
+                    {% if task.is_overdue %}<em class="overdue-tag">просрочено</em>{% endif %}
+                </span>
+                <span class="meta-priority priority-label-{{ task.priority }}">{{ task.get_priority_display }} приоритет</span>
+            </div>
+        </div>
+        <div class="task-side">
+            <div class="task-progress" title="Прогресс по подзадачам">
+                <div class="progress-line"><span style="width: {{ progress }}%;"></span></div>
+                <span>{{ progress }}%</span>
+            </div>
+            <a class="task-arrow" href="{% url 'task_detail' task.pk %}" aria-label="Открыть задачу «{{ task.title }}»">→</a>
+        </div>
+    </article>
+    {% endwith %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+    <h2>Задач пока нет</h2>
+    <p>Создайте первую задачу или измените условия поиска и фильтры.</p>
+    <a class="btn btn-primary" href="{% url 'task_create' %}">Создать задачу</a>
+</div>
+{% endif %}
+
+{% if paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Постраничная навигация">
+    {% if page.has_previous %}
+    <a class="page-link" href="?{% if query_without_page %}{{ query_without_page }}&{% endif %}page={{ page.previous_page_number }}">← Назад</a>
+    {% else %}
+    <span class="page-link is-disabled">← Назад</span>
+    {% endif %}
+    {% for number in paginator.page_range %}
+        {% if number == page.number %}
+        <span class="page-link is-current">{{ number }}</span>
+        {% else %}
+        <a class="page-link" href="?{% if query_without_page %}{{ query_without_page }}&{% endif %}page={{ number }}">{{ number }}</a>
+        {% endif %}
+    {% endfor %}
+    {% if page.has_next %}
+    <a class="page-link" href="?{% if query_without_page %}{{ query_without_page }}&{% endif %}page={{ page.next_page_number }}">Вперёд →</a>
+    {% else %}
+    <span class="page-link is-disabled">Вперёд →</span>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

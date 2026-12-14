@@ -1,0 +1,30 @@
+{% extends "tasks/base_auth.html" %}
+{% block title %}Вход — TaskDispatch{% endblock %}
+{% block content %}
+<div class="auth-heading">
+    <span class="eyebrow">Личный кабинет</span>
+    <h2>С возвращением</h2>
+    <p>Войдите, чтобы продолжить работу над задачами и следить за прогрессом.</p>
+</div>
+{% if form.non_field_errors %}
+<div class="form-alert">
+    {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+</div>
+{% endif %}
+<form method="post" class="auth-form" novalidate>
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <div class="form-field">
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="form-field">
+        <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+        {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Войти <span aria-hidden="true">→</span></button>
+</form>
+<p class="auth-switch">Нет аккаунта? <a href="{% url 'register' %}">Создать аккаунт</a></p>
+{% endblock %}

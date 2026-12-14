@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#F8FAFC"/>
+<rect x="0" y="0" width="248" height="900" rx="0" fill="#101827" stroke="none" stroke-width="0"/>
+<rect x="26" y="28" width="39.6" height="39.6" rx="10.8" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+<path d="M35.9 48.7 L43.1 55.900000000000006 L55.7 41.5" fill="none" stroke="#FFFFFF" stroke-width="2.8800000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="50" font-family="Arial, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">TaskDispatch</text>
+<text x="82" y="70" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">Диспетчеризация задач</text>
+<text x="28" y="142" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.2">РАБОЧЕЕ ПРОСТРАНСТВО</text>
+<line x1="28" y1="172" x2="40" y2="172" stroke="#64748B" stroke-width="2"/>
+<line x1="28" y1="180" x2="40" y2="180" stroke="#64748B" stroke-width="2"/>
+<line x1="28" y1="188" x2="40" y2="188" stroke="#64748B" stroke-width="2"/>
+<text x="58" y="185" font-family="Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#CBD5E1" text-anchor="start">Мои задачи</text>
+<rect x="14" y="210" width="220" height="46" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+<rect x="26" y="224" width="16" height="20" rx="4" fill="none" stroke="#64748B" stroke-width="2"/>
+<line x1="34" y1="229" x2="34" y2="239" stroke="#64748B" stroke-width="2"/>
+<line x1="29" y1="234" x2="39" y2="234" stroke="#64748B" stroke-width="2"/>
+<text x="58" y="239" font-family="Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="start">Новая задача</text>
+<line x1="26" y1="298" x2="44" y2="298" stroke="#64748B" stroke-width="2"/>
+<line x1="31" y1="294" x2="31" y2="286" stroke="#64748B" stroke-width="2"/>
+<line x1="36" y1="294" x2="36" y2="280" stroke="#64748B" stroke-width="2"/>
+<line x1="41" y1="294" x2="41" y2="284" stroke="#64748B" stroke-width="2"/>
+<text x="58" y="293" font-family="Arial, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#CBD5E1" text-anchor="start">Статистика</text>
+<rect x="20" y="700" width="208" height="108" rx="14" fill="#172033" stroke="#334155" stroke-width="1.5"/>
+<text x="36" y="726" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#93C5FD" text-anchor="start" letter-spacing="1">СОВЕТ НЕДЕЛИ</text>
+<text x="36" y="752" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">Разбивайте крупные задачи</text>
+<text x="36" y="769" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">на подзадачи — так проще</text>
+<text x="36" y="786" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">видеть прогресс.</text>
+<circle cx="42" cy="846" r="17" fill="#F59E0B" stroke="none" stroke-width="0"/>
+<text x="42" y="852" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Л</text>
+<text x="68" y="842" font-family="Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#E2E8F0" text-anchor="start">Ли Жуньда</text>
+<text x="68" y="859" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">@li_zhunda</text>
+<rect x="194" y="831" width="28" height="30" rx="8" fill="#172033" stroke="#334155" stroke-width="1.5"/>
+<text x="208" y="852" font-family="Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="400" fill="#94A3B8" text-anchor="middle">↪</text>
+<rect x="248" y="0" width="1192" height="64" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<line x1="248" y1="64" x2="1440" y2="64" stroke="#E2E8F0" stroke-width="1"/>
+<text x="288" y="40" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start">Рабочее пространство / Новая задача</text>
+<rect x="1300" y="18" width="136" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1368" y="37" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">Сегодня, 14.12.2026</text>
+<text x="288" y="102" font-family="Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">← Назад</text>
+<text x="288" y="136" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="start" letter-spacing="1.3">ПЛАНИРОВАНИЕ</text>
+<text x="288" y="180" font-family="Arial, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#101827" text-anchor="start">Новая задача</text>
+<text x="288" y="208" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start">Заполните основную информацию — после создания можно добавить подзадачи.</text>
+<rect x="288" y="236" width="760" height="592" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="316" y="276" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="start">Наименование *</text>
+<rect x="316" y="288" width="704" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="332" y="316.0" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#94A3B8" text-anchor="start">Например, подготовить отчёт</text>
+<text x="316" y="368" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="start">Категория</text>
+<rect x="316" y="380" width="334" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="332" y="408.0" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#94A3B8" text-anchor="start">Без категории</text>
+<text x="666" y="368" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="start">Приоритет</text>
+<rect x="666" y="380" width="354" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="682" y="408.0" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#94A3B8" text-anchor="start">Средний</text>
+<text x="316" y="460" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="start">Дедлайн</text>
+<rect x="316" y="472" width="704" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="332" y="500.0" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#94A3B8" text-anchor="start">дд.мм.гггг --:--</text>
+<text x="316" y="552" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="start">Описание</text>
+<rect x="316" y="564" width="704" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="332" y="592" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#94A3B8" text-anchor="start">Что нужно сделать и на что обратить внимание</text>
+<line x1="316" y1="714" x2="1020" y2="714" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="814" y="734" width="100" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="864.0" y="758.0" font-family="Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Отмена</text>
+<rect x="928" y="734" width="168" height="38" rx="10" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="1012.0" y="758.0" font-family="Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Создать задачу</text>
+<rect x="1088" y="236" width="312" height="204" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1110" y="266" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#4F46E5" text-anchor="start" letter-spacing="1.2">ПОДСКАЗКА</text>
+<text x="1110" y="296" font-family="Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#101827" text-anchor="start">Как выбрать дедлайн</text>
+<text x="1110" y="326" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">Указывайте реальное время завершения</text>
+<text x="1110" y="346" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">и оставляйте небольшой запас.</text>
+<text x="1110" y="366" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">Ближайшие задачи удобно</text>
+<text x="1110" y="386" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">отслеживать в списке и напоминаниях.</text>
+<rect x="1088" y="462" width="312" height="222" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1110" y="492" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#4F46E5" text-anchor="start" letter-spacing="1.2">ПРИОРИТЕТЫ</text>
+<text x="1110" y="522" font-family="Arial, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#101827" text-anchor="start">Что важнее сейчас?</text>
+<text x="1110" y="552" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">Высокий — задачу нельзя</text>
+<text x="1110" y="572" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">откладывать. Средний — обычный</text>
+<text x="1110" y="592" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">рабочий темп. Низкий — идеи</text>
+<text x="1110" y="612" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">и задачи на потом.</text>
+<text x="1110" y="646" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">Прототип: режим редактирования</text>
+<text x="1110" y="664" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">использует ту же форму task_form.html.</text>
+<line x1="288" y1="870" x2="1400" y2="870" stroke="#E2E8F0" stroke-width="1"/>
+<text x="288" y="890" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">Прототип / 页面原型 · /tasks/create/ · /tasks/&lt;pk&gt;/edit/</text>
+</svg>
